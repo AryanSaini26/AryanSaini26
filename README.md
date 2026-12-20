@@ -1,7 +1,7 @@
 # Aryan Saini
 
 **Software engineering · Toronto, ON**  
-Computer Science at Western University · Expected April 2028
+Computer Science at Western University
 
 I build backend services and developer tools in Go, Python and SQL. At RBC I worked on HR policy search, data pipelines and device certification. My projects explore how systems behave under load and how to tell when a result is correct.
 
