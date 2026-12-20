@@ -1,33 +1,41 @@
 # Aryan Saini
 
-**Software engineering · Toronto, ON**  
+**Backend software engineer · Toronto, ON**
+
 Computer Science at Western University
 
-I build backend services and developer tools in Go, Python and SQL. At RBC I worked on HR policy search, data pipelines and device certification. My projects explore how systems behave under load and how to tell when a result is correct.
+I build services and developer tools in Go and Python. At RBC, I built an MCP service that 3,000+ employees used to search HR policies. I also built a daily pipeline that cleaned and deduplicated website and PDF text, split it into passages and published vector embeddings to Amazon S3.
 
-[Portfolio](https://aryansaini.aryansaini2626.chatgpt.site/) · [Résumé](https://aryansaini.aryansaini2626.chatgpt.site/resume/) · [LinkedIn](https://www.linkedin.com/in/aryansaini26/)
+[Try my interactive portfolio](https://aryansaini.aryansaini2626.chatgpt.site/) · [Résumé](https://aryansaini.aryansaini2626.chatgpt.site/resume/) · [LinkedIn](https://www.linkedin.com/in/aryansaini26/)
 
-## Project demos
+## Three projects you can try
 
 | [MyFinance](https://github.com/AryanSaini26/MyFinance) | [Stratum](https://github.com/AryanSaini26/CodeAtlas) | [CodeTrials](https://github.com/AryanSaini26/CodeTrials) |
 |:---|:---|:---|
 | [![A fictional household in MyFinance](https://raw.githubusercontent.com/AryanSaini26/MyFinance/main/docs/assets/overview.jpg)](https://aryansaini.aryansaini2626.chatgpt.site/work/myfinance/#finance-view) | [![A code dependency graph](https://raw.githubusercontent.com/AryanSaini26/CodeAtlas/main/docs/assets/screenshots/03-graph.png)](https://aryansaini.aryansaini2626.chatgpt.site/work/stratum/#graph-view) | [![The exported CLI run report](https://raw.githubusercontent.com/AryanSaini26/CodeTrials/main/docs/assets/codetrials-report.png)](https://aryansaini.aryansaini2626.chatgpt.site/work/codetrials/#report-view) |
 | [Interrupt a bank sync](https://aryansaini.aryansaini2626.chatgpt.site/work/myfinance/#demo) | [Inspect a search query](https://aryansaini.aryansaini2626.chatgpt.site/work/stratum/#results) | [Watch a patch review](https://aryansaini.aryansaini2626.chatgpt.site/work/codetrials/#patch-video) |
 
-### How much parallelism helps a bank import?
+## Engineering results
 
-I used Go and PostgreSQL to commit transactions and sync cursors together. Four workers delivered **2.45×** the throughput of one at the median across three CI runs of 10,000-record synthetic imports (2.28× to 2.59×). Under skewed load, two and four workers both beat eight on p95 completion time. All 11,520 requests reconciled without discrepancies.
+**[MyFinance](https://aryansaini.aryansaini2626.chatgpt.site/work/myfinance/#results) · When does adding workers stop helping?**
 
-[Replay the experiment](https://github.com/AryanSaini26/MyFinance/blob/main/docs/REPLAY.md) · [See the measurements](https://aryansaini.aryansaini2626.chatgpt.site/work/myfinance/#results)
+Four workers delivered **2.45× the import throughput** of one at the median across three CI runs with 10,000 synthetic transactions per trial. When half the traffic hit one slow bank connection, two workers nearly tied four and beat eight. All 11,520 requests reconciled. [Reproduce the Go and PostgreSQL tests](https://github.com/AryanSaini26/MyFinance/blob/main/docs/REPLAY.md)
 
-### Does search return the actual implementation?
+**[Stratum](https://aryansaini.aryansaini2626.chatgpt.site/work/stratum/#results) · Can search find the definition behind an import?**
 
-I combined a Tree-sitter graph, SQLite and FAISS. Prioritizing definitions raised mean symbol recall **from 23.8% to 52.2%** on 27 harder queries. Median retrieval time rose from 39 to 53 ms. In a separate transfer test the policy found 17 of 20 targets in Flask and Jinja.
+I fixed dropped FAISS matches by joining on symbol IDs. Ranking definitions first then raised mean recall **from 23.8% to 52.2%** on 27 complex queries. Median latency rose from 39 to 53 ms. The interactive explorer includes the four regressions across all 65 queries. [Inspect the scoring](https://github.com/AryanSaini26/CodeAtlas/tree/main/benchmarks/transfer)
 
-[Compare all four retrieval policies](https://github.com/AryanSaini26/CodeAtlas/tree/main/benchmarks/transfer)
+**[CodeTrials](https://aryansaini.aryansaini2626.chatgpt.site/work/codetrials/#results) · Why did better search still produce zero repairs?**
 
-### Does finding the right file lead to a working patch?
+I traced 51 of 60 model responses to a format mismatch. My rules-based Python editor passed **3 of 10 historical cases** with Stratum retrieval. The model matched two by choosing from those edits. Rotating the choices exposed a bias toward the first option.
 
-I built a parallel evaluator using Git worktrees and a separate Docker verifier for historical bugs. Four workers cut median time for a scripted 12-attempt batch **61%**. In a separate 60-attempt model study, Stratum found the correct file for all ten bugs. Neither retrieval method produced a verified repair.
+<details>
+<summary>See which patches passed and how I checked them</summary>
 
-[Review all 60 attempts](https://github.com/AryanSaini26/CodeTrials/tree/main/benchmarks/paired) · [Run the CLI demo](https://github.com/AryanSaini26/CodeTrials/blob/main/docs/demo.md)
+[![Two bugs passed with model selection and three with rules. Free generation passed none.](https://raw.githubusercontent.com/AryanSaini26/CodeTrials/main/docs/assets/repair-matrix.svg)](https://github.com/AryanSaini26/CodeTrials/tree/main/benchmarks/paired)
+
+Each passing patch cleared a hidden regression assertion and a control in offline Docker. Two passed their upstream test files unchanged. The third broke short durations. A [reviewed correction](https://github.com/AryanSaini26/CodeTrials/actions/runs/50667075578) matched all 7,302 reference outputs. [Try the failing inputs](https://aryansaini.aryansaini2626.chatgpt.site/work/codetrials/#rounding-lab).
+
+</details>
+
+[Compare all 220 evaluations](https://github.com/AryanSaini26/CodeTrials/tree/main/benchmarks/paired) · [Run the CLI demo](https://github.com/AryanSaini26/CodeTrials/blob/main/docs/demo.md)
