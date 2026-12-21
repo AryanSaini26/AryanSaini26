@@ -6,7 +6,7 @@ permissions:
   contents: read
 jobs:
   keyboard:
-    if: ${{ !contains(github.event.head_commit.message, '[reader-only]') }}
+    if: ${{ !contains(github.event.head_commit.message, '[serial]') && !contains(github.event.head_commit.message, '[reader-only]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 6
     steps:
@@ -19,7 +19,7 @@ jobs:
       - run: npm install --no-save --ignore-scripts --no-audit --no-fund puppeteer-core@24
       - run: node portfolio-keyboard.mjs
   lighthouse:
-    if: ${{ !contains(github.event.head_commit.message, '[keyboard-only]') && !contains(github.event.head_commit.message, '[reader-only]') }}
+    if: ${{ !contains(github.event.head_commit.message, '[serial]') && !contains(github.event.head_commit.message, '[keyboard-only]') && !contains(github.event.head_commit.message, '[reader-only]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 18
     strategy:
@@ -51,7 +51,7 @@ jobs:
           path: reports/
           retention-days: 14
   accessibility:
-    if: ${{ !contains(github.event.head_commit.message, '[keyboard-only]') && !contains(github.event.head_commit.message, '[reader-only]') }}
+    if: ${{ !contains(github.event.head_commit.message, '[serial]') && !contains(github.event.head_commit.message, '[keyboard-only]') && !contains(github.event.head_commit.message, '[reader-only]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 14
     strategy:
@@ -74,6 +74,7 @@ jobs:
           path: axe-*.json
           retention-days: 14
   screen-reader:
+    if: ${{ !contains(github.event.head_commit.message, '[serial]') }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 9
     strategy:
@@ -93,3 +94,23 @@ jobs:
       - run: npx playwright install ${{ runner.os == 'macOS' && 'webkit' || 'chromium' }}
       - run: npm list --depth=0
       - run: npx playwright test portfolio-reader.spec.cjs --headed --browser=${{ runner.os == 'macOS' && 'webkit' || 'chromium' }} --workers=1 --timeout=190000 --reporter=list
+  serial:
+    if: ${{ contains(github.event.head_commit.message, '[serial]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-save --no-audit --no-fund --ignore-scripts lighthouse@13.9.1
+      - run: google-chrome --version
+      - run: python3 portfolio-audit.py mobile 10
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-mobile-10
+          path: reports/
+          retention-days: 14
