@@ -49,5 +49,26 @@ for(const width of [320,390,768,781,1024,1440]){
  }catch(e){console.log('ERROR',width,e.message);errors.push([width,e.message])}
  await page.close();
 }
+for(const width of [390,1440]){
+ const page=await browser.newPage();
+ await page.setViewport({width,height:844,isMobile:width<500});
+ await page.setExtraHTTPHeaders({DNT:'1'});
+ await page.goto("https://aryansaini.dev/",{waitUntil:"load"});
+ await page.$eval('#machine',el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+ await page.waitForSelector('#machine.in-view');
+ await page.waitForSelector('#machine[data-active="code"]',{timeout:16000});
+ await page.click('#motion');
+ await page.waitForSelector('html[data-motion="stop"]');
+ console.log('TOUR',width,'advance and pause passed');
+ for(const id of ['experience','card-myfinance','card-stratum','card-codetrials','contact']){
+  await page.evaluate(id=>location.hash=id,id);
+  await page.waitForFunction(id=>{
+    const el=document.getElementById(id),r=el.getBoundingClientRect();
+    return r.top>=0 && r.top<innerHeight*.6 && r.bottom>100 && el.querySelector('a,button,p').getBoundingClientRect().width>0;
+  },{timeout:5500},id);
+  console.log('JUMP',width,id,'passed');
+ }
+ await page.close();
+}
 await browser.close();
 assert.deepEqual(errors,[]);
