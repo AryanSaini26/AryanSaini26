@@ -6,6 +6,7 @@ permissions:
   contents: read
 jobs:
   keyboard:
+    if: ${{ !contains(github.event.head_commit.message, '[reader-only]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 6
     steps:
@@ -18,7 +19,7 @@ jobs:
       - run: npm install --no-save --ignore-scripts --no-audit --no-fund puppeteer-core@24
       - run: node portfolio-keyboard.mjs
   lighthouse:
-    if: ${{ !contains(github.event.head_commit.message, '[keyboard-only]') }}
+    if: ${{ !contains(github.event.head_commit.message, '[keyboard-only]') && !contains(github.event.head_commit.message, '[reader-only]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 18
     strategy:
@@ -43,7 +44,7 @@ jobs:
           path: reports/
           retention-days: 14
   accessibility:
-    if: ${{ !contains(github.event.head_commit.message, '[keyboard-only]') }}
+    if: ${{ !contains(github.event.head_commit.message, '[keyboard-only]') && !contains(github.event.head_commit.message, '[reader-only]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 14
     strategy:
@@ -65,3 +66,45 @@ jobs:
           name: axe-${{ matrix.width }}
           path: axe-*.json
           retention-days: 14
+  screen-reader:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 9
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-save --no-audit --no-fund @guidepup/setup @guidepup/guidepup playwright
+      - run: npx @guidepup/setup setup --ci
+      - run: npx @guidepup/setup install
+      - if: runner.os == 'macOS'
+        run: npx playwright install webkit
+      - run: node portfolio-speech.mjs
+  investigate:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: lighthouse-mobile-3
+          run-id: 50730964677
+          github-token: ${{ github.token }}
+      - run: |
+          python - <<'PY'
+          import json, pathlib
+          for path in pathlib.Path('.').rglob('*.json'):
+              d=json.load(open(path))
+              a=d['audits']
+              print("SAMPLE",path,d['fetchTime'],d['categories']['performance']['score'],d['environment']['benchmarkIndex'])
+              for label in ['bootup-time','mainthread-work-breakdown','long-tasks','diagnostics','network-server-latency']:
+                  items=a[label]['details']['items'] if label in a and 'details' in a[label] else []
+                  print("BREAKDOWN",label,str(items[:6])[:1100])
+          PY
