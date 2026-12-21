@@ -56,6 +56,12 @@ for(const width of [390,1440]){
  await page.goto("https://aryansaini.dev/",{waitUntil:"load"});
  await page.$eval('#machine',el=>el.scrollIntoView({block:'center',behavior:'instant'}));
  await page.waitForSelector('#machine.in-view');
+ if(width===1440){
+   await page.waitForSelector('html[data-motion="stop"]');
+   console.log('PERSIST',width,'pause preference preserved');
+   await page.click('#motion');
+   await page.waitForSelector('html[data-motion="run"]');
+ }
  await page.waitForSelector('#machine[data-active="code"]',{timeout:16000});
  await page.click('#motion');
  await page.waitForSelector('html[data-motion="stop"]');
