@@ -9,8 +9,10 @@ for(const width of [320,390,768,781,1024,1440]){
  await page.setViewport({width,height:850,hasTouch:width<500,isMobile:width<500});
  await page.setExtraHTTPHeaders({DNT:'1'});
  await page.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'}]);
- await page.goto('https://aryansaini.dev/',{waitUntil:'load'});
+ const response=await page.goto('https://aryansaini.dev/',{waitUntil:'load'});
  await page.evaluate(()=>document.fonts.ready);
+ console.log('DELIVERY',width,response.status(),response.headers()['cache-control'],response.headers()['content-encoding'],await page.evaluate(()=>performance.getEntriesByType('resource').filter(e=>e.name.includes('/cdn-cgi/challenge-platform/')).length));
+ console.log('DIM',JSON.stringify([width,await page.evaluate(()=>[document.documentElement.scrollHeight,...['.opening','#experience','#projects', '#card-myfinance','#card-stratum','#card-codetrials','#open-source','#writing','#about','#contact'].map(s=>Math.round(document.querySelector(s).getBoundingClientRect().height))])]));
  const press=k=>page.keyboard.press(k);
  await press('Tab');
  await check('skip',()=>document.activeElement.matches('.skip:focus-visible')&&document.activeElement.getBoundingClientRect().left>=0);
