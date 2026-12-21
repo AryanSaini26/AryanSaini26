@@ -1,0 +1,31 @@
+name: Portfolio Lighthouse audit
+on:
+  push:
+    branches: [qa/portfolio-lighthouse-2026-12]
+permissions:
+  contents: read
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [mobile, desktop]
+        group: [0, 1, 2]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-save --no-audit --no-fund --ignore-scripts lighthouse@13.9.1
+      - run: google-chrome --version
+      - run: python3 portfolio-audit.py ${{ matrix.device }} ${{ matrix.group }}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-${{ matrix.device }}-${{ matrix.group }}
+          path: reports/
+          retention-days: 14
