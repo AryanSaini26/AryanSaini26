@@ -85,26 +85,5 @@ jobs:
       - run: npx @guidepup/setup install
       - if: runner.os == 'macOS'
         run: npx playwright install webkit
+      - run: npm list --depth=0
       - run: node portfolio-speech.mjs
-  investigate:
-    runs-on: ubuntu-latest
-    permissions:
-      actions: read
-      contents: read
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          name: lighthouse-mobile-3
-          run-id: 50730964677
-          github-token: ${{ github.token }}
-      - run: |
-          python - <<'PY'
-          import json, pathlib
-          for path in pathlib.Path('.').rglob('*.json'):
-              d=json.load(open(path))
-              a=d['audits']
-              print("SAMPLE",path,d['fetchTime'],d['categories']['performance']['score'],d['environment']['benchmarkIndex'])
-              for label in ['bootup-time','mainthread-work-breakdown','long-tasks','diagnostics','network-server-latency']:
-                  items=a[label]['details']['items'] if label in a and 'details' in a[label] else []
-                  print("BREAKDOWN",label,str(items[:6])[:1100])
-          PY
