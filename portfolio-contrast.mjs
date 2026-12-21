@@ -19,6 +19,7 @@ await tab.evaluateOnNewDocument(m=>localStorage.setItem('appearance',m),mode);
 for(let path of ['/','/work/myfinance/','/work/stratum/','/work/codetrials/','/resume/']){
  await tab.goto('https://aryansaini.dev'+path,{waitUntil:'networkidle2'});
  await tab.addStyleTag({content:'*{content-visibility:visible!important;animation:none!important;transition:none!important}'});
+ await tab.evaluate(async()=>{await document.fonts.ready;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))) });
  const runs=await tab.evaluate(async()=>{
   await document.fonts.ready;
   const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
@@ -46,15 +47,15 @@ for(let path of ['/','/work/myfinance/','/work/stratum/','/work/codetrials/','/r
  const png=PNG.sync.read(await tab.screenshot({fullPage:true,captureBeyondViewport:true}));
  const results=[];
  for(const item of runs){
-   let min=22;
+   let min=22,bgs=[];
    for(const [x,y] of item.points){
     if(y>=png.height)continue;
     const i=(png.width*y+x)*4;
     const bg=Array.from(png.data.subarray(i,i+3));
-    const fg=item.fg.map((color,i)=>color*item.a+bg[i]*(1-item.a));
+    bgs.push(bg);const fg=item.fg.map((color,i)=>color*item.a+bg[i]*(1-item.a));
     min=Math.min(min,contrast(fg,bg));
    }
-   if(min<22)results.push([item.label,Number(min.toFixed(3)),item.min,item.fg,item.points[1]]);
+   if(min<22)results.push([item.label,Number(min.toFixed(3)),item.min,item.fg,item.points[1],bgs]);
  }
  const issues=results.filter(r=>r[1]<r[2]);
  console.log('PIXEL',JSON.stringify([width,mode,path,results.length,issues.length,issues.slice(0,16)]));

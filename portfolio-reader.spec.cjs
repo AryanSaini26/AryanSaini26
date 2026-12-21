@@ -28,6 +28,15 @@ test('Spoken headings, links and controls',async ({page,screenReader:sr})=>{
   if(/patch (3|three)/i.test(val)){
     await sr.act();console.log('ACT',await sr.lastSpokenPhrase());
     await page.locator('#verdict').getByText('Sensitive data flagged',{exact:false}).waitFor({timeout:4500});
+    const deadline=Date.now()+6500;
+    let speech=[];
+    do {
+     speech=await sr.spokenPhraseLog();
+     if(/sensitive data flagged/i.test(speech.join(' '))) break;
+     await new Promise(r=>setTimeout(r,250));
+    } while(Date.now()<deadline);
+    console.log("SPOKEN-RESULT",JSON.stringify(speech.slice(-5)));
+    assert.match(speech.join(' '),/sensitive data flagged/i,'Must speak the selected verdict');
     activated=true;break;
   }
  }
