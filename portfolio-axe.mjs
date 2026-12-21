@@ -33,7 +33,20 @@ try{
     await page.evaluate(()=>new Promise(r=>setTimeout(r,320)));
     await audit(path,t);
   }
+  if(path.startsWith('/work/')){
+    await page.evaluate(()=>document.getElementById('results').scrollIntoView());
+    await page.waitForSelector('#comparison-tool:not([hidden])',{timeout:8500});
+    const lab={'/work/myfinance/':'#worker-lab','/work/stratum/':'#query-box','/work/codetrials/':'#rounding-lab'}[path];
+    await page.waitForSelector(lab+':not([hidden])',{timeout:8500});
+    const start=await page.$eval('#case-position',el=>el.textContent);
+    await page.click('#advance-case');
+    if(start===await page.$eval('#case-position',el=>el.textContent))throw Error('Next result did not load');
+    await audit(path,'benchmark controls');
+  }
   if(path==='/'){
+   log('Reduced motion',await page.evaluate(()=>[document.documentElement.dataset.motion,document.getElementById('motion').hidden]));
+   await page.keyboard.press('Tab');
+   await page.keyboard.press('Escape');
    await page.click('#quick');
    await audit(path,'quick actions');
    await page.keyboard.press('Escape');

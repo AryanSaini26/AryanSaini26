@@ -2,13 +2,13 @@
 import json, pathlib, subprocess, sys
 device, group = sys.argv[1:]
 pages = ["/","/work/stratum/","/work/myfinance/","/work/codetrials/","/notes/symbol-search/","/notes/bank-sync/","/notes/patch-review/","/notes/worker-throughput/","/notes/crash-recovery/","/notes/search-tradeoffs/","/notes/passing-patches/","/resume/"]
-targets = pages[int(group)::3]
+targets = pages[int(group)::3] if group!='3' else ['/','/']
 folder = pathlib.Path("reports")
 folder.mkdir(exist_ok=True)
 errors = []
-for path in targets:
+for index,path in enumerate(targets):
     name = path.strip('/').replace('/', '-') or 'home'
-    stem = folder / (device + '-' + name)
+    stem = folder / (device + '-' + name + ('-repeat-'+str(index+2) if group=='3' else ''))
     cmd = ['node_modules/.bin/lighthouse','https://aryansaini.dev'+path,
            '--quiet','--chrome-flags=--headless --no-sandbox --disable-dev-shm-usage',
            '--output=json','--output=html','--output-path='+str(stem),
