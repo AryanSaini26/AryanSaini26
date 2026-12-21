@@ -1,47 +1,33 @@
 # Aryan Saini
 
-**Backend and full-stack software engineer** · Toronto, ON · Computer Science at Western University
+I build backend systems and developer tools in Go and Python. I study computer science at Western University and have completed four software engineering internships, including two at RBC in Toronto. I’m available for **Summer 2027**.
 
-At RBC, **3,000+ employees** used my HR search service to find and verify company policies. Automating a separate banking data pipeline saved **15+ analyst-hours a week**. I'm looking for a **Summer 2027 internship** building financial systems, data infrastructure or developer tools.
+[Portfolio](https://aryansaini.dev/) · [Résumé PDF](https://aryansaini.dev/resume.pdf) · [LinkedIn](https://www.linkedin.com/in/aryansaini26/) · [Contact](https://aryansaini.dev/#contact)
 
-[Portfolio](https://aryansaini.dev/) · [Résumé](https://aryansaini.dev/resume/) · [LinkedIn](https://www.linkedin.com/in/aryansaini26/) · [Contact](https://aryansaini.dev/#contact)
+## Open source
 
-## [MyFinance](https://github.com/AryanSaini26/MyFinance) · Can a purchase be counted twice?
+**[Merged into Datadog’s Go client · #422](https://github.com/DataDog/datadog-go/pull/422)**
 
-[Try the trading simulator](https://aryansaini.dev/#try-myfinance) · [Replay a bank import](https://aryansaini.dev/work/myfinance/#demo) · [Source](https://github.com/AryanSaini26/MyFinance)
+A fixed estimate for the sample rate could reject a metric that fit or let a packet exceed its size limit. I changed the client to measure and reuse the encoded bytes and added regression tests for both boundaries.
 
-[![Fictional transaction replay. The same six-dollar purchase is delivered again and the balance stays at 94 dollars.](https://raw.githubusercontent.com/AryanSaini26/MyFinance/main/docs/assets/walkthrough.gif)](https://aryansaini.dev/work/myfinance/#demo)
+[Selected proposals and tests](https://aryansaini.dev/#open-source) · [All upstream pull requests](https://github.com/search?type=pullrequests&q=is%3Apr+author%3AAryanSaini26+-user%3AAryanSaini26)
 
-I built a React finance planner and trading simulator with a Go import service. After a worker exit, a [two-hour PostgreSQL test](https://github.com/AryanSaini26/AryanSaini26/blob/main/evidence/mixed-recovery.md) reconciled **57,600 deliveries** into **28,800 distinct purchases**, plus the recovered item. No duplicates or pending work remained.
+## Projects
 
-I reused a prepared PostgreSQL statement for large batches. At four workers, [five paired trials](https://github.com/AryanSaini26/MyFinance/actions/runs/50736060370) showed throughput rising from **4,602 to 7,432 rows/s** while p95 per sync fell from **489 to 340 ms**. Each trial loaded 10,000 synthetic records.
+### [MyFinance](https://github.com/AryanSaini26/MyFinance) · What happens if the commit succeeds but the reply disappears?
 
-## [Stratum](https://github.com/AryanSaini26/CodeAtlas) · Which callers might break?
+**[Retry a bank import after a lost reply](https://aryansaini.dev/demo/myfinance/?scenario=after&step=lost)** · The fictional ledger already has nine entries. Retry the same two purchases and check that the count stays at nine. [Try paper trading](https://aryansaini.dev/#try-myfinance).
 
-[Trace a caller](https://aryansaini.dev/#try-stratum) · [Inspect the benchmark](https://github.com/AryanSaini26/CodeAtlas/blob/main/benchmarks/transfer/locations.md) · [Source](https://github.com/AryanSaini26/CodeAtlas)
+The Go service replayed 50,000 public Chicago payment records twice. PostgreSQL retained 50,000 ledger events with zero row mismatches. [Inspect the run and Grafana traces](https://github.com/AryanSaini26/MyFinance/tree/main/verification/production).
 
-[![Changing verify_token affects two callers.](https://raw.githubusercontent.com/AryanSaini26/CodeAtlas/main/docs/assets/walkthrough.gif)](https://aryansaini.dev/work/stratum/#graph-view)
+### [Stratum](https://github.com/AryanSaini26/CodeAtlas) · Where should a developer start reading?
 
-I built a Python code graph for tracing callers and tests. When I tried locating files from the original issue text, [plain text beat my symbol index](https://github.com/AryanSaini26/CodeAtlas/actions/runs/50735161538). I added search over committed source, giving paths and definitions more weight.
+**[Search Stratum’s source](https://aryansaini.dev/demo/stratum/?symbol=search%2Flocalize.py%3A28)** · Inspect `rank_files` and trace its caller across a snapshot of 172 Python functions. [Try the three-function example](https://aryansaini.dev/#try-stratum).
 
-On a [separate set of 51 SWE-bench Verified issues](https://github.com/AryanSaini26/CodeAtlas/actions/runs/50735842573), the first five suggestions included a changed file **42 times**. Plain text scored 40 and symbol search scored 38. The [installed CLI](https://github.com/AryanSaini26/CodeAtlas/blob/main/benchmarks/transfer/cli-replay.json) reproduced all 51 ordered lists.
+Combining issue text with path and symbol clues put a changed file in the first five suggestions on **410 of 500 SWE-bench Verified issues**, up from 394 using issue text alone. [Compare the per-issue ranks](https://github.com/AryanSaini26/CodeAtlas/blob/main/benchmarks/workspace/comparison.csv).
 
-## [CodeTrials](https://github.com/AryanSaini26/CodeTrials) · Would you merge a passing patch?
+### [CodeTrials](https://github.com/AryanSaini26/CodeTrials) · How much can a passing test tell us?
 
-[Inspect a patch](https://aryansaini.dev/#try-codetrials) · [Reproduce the evaluation](https://github.com/AryanSaini26/CodeTrials/blob/main/benchmarks/transfer/external.md) · [Source](https://github.com/AryanSaini26/CodeTrials)
+**[Compare two recorded patches](https://aryansaini.dev/demo/codetrials/?issue=sympy__sympy-23950&a=20250415_openhands&b=20250612_trae)** · Both passed four regression tests. Only one passed the repair test. [Try the scripted review](https://aryansaini.dev/#try-codetrials).
 
-[![Three patches pass tests and one clears every check.](https://raw.githubusercontent.com/AryanSaini26/CodeTrials/main/docs/assets/walkthrough.gif)](https://aryansaini.dev/work/codetrials/#patch-video)
-
-I expanded the search for candidate repairs while keeping the model ranker fixed. Standard test passes rose from **68 to 82 of 164** Python tasks in HumanEvalPack.
-
-Across [60,913 extra checks](https://github.com/AryanSaini26/CodeTrials/blob/main/benchmarks/transfer/expanded-audit.json), three passing patches produced **723 wrong answers**. I [rechecked the 12 cases with incomplete reference coverage](https://github.com/AryanSaini26/CodeTrials/actions/runs/50735302563) and tested [whether patches changed protected tests](https://github.com/AryanSaini26/CodeTrials/blob/main/benchmarks/transfer/repository.md) on 500 real patch pairs.
-
-## Proposed open-source changes
-
-Each link opens the upstream pull request with tests and review status.
-
-- [Stripe · pg-schema-diff #335](https://github.com/stripe/pg-schema-diff/pull/335) — Warn when a PostgreSQL type change can silently round or truncate stored values.
-- [Uber · ratelimit #149](https://github.com/uber-go/ratelimit/pull/149) — Reserve distinct time slots for concurrent callers when the clock starts at the Unix epoch.
-- [Google · gax-go #584](https://github.com/googleapis/gax-go/pull/584) — Report a truncated JSON array instead of treating a partial response as a complete stream.
-- [Datadog · datadog-go #422](https://github.com/DataDog/datadog-go/pull/422) — Use the encoded sample rate to keep aggregated metrics within their packet limit.
-- [Microsoft · Kiota #8784](https://github.com/microsoft/kiota/pull/8784) — Keep generated TypeScript line endings consistent across Windows and Linux.
+I reproduced all 50 published verdicts on ten selected SymPy issues using the official SWE-bench harness. [Inspect the recorded outcomes](https://github.com/AryanSaini26/CodeTrials/blob/main/benchmarks/official/comparison.json). In a separate [HumanEvalPack audit](https://github.com/AryanSaini26/CodeTrials/blob/main/benchmarks/transfer/expanded-audit.json), three patches that passed standard tests produced 723 wrong outputs on additional inputs.
