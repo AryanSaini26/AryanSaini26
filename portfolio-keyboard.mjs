@@ -1,0 +1,44 @@
+import puppeteer from 'puppeteer-core';
+import assert from 'node:assert/strict';
+const browser=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--disable-dev-shm-usage']});
+const errors=[];
+for(const width of [320,390,768,781,1024,1440]){
+ const page=await browser.newPage();
+ const check=async (name,expression)=>{const ok=await page.evaluate(expression); console.log('CHECK',width,name,ok);if(!ok)errors.push([width,name])};
+ try {
+ await page.setViewport({width,height:850,hasTouch:width<500,isMobile:width<500});
+ await page.setExtraHTTPHeaders({DNT:'1'});
+ await page.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'}]);
+ await page.goto('https://aryansaini.dev/',{waitUntil:'load'});
+ await page.evaluate(()=>document.fonts.ready);
+ const press=k=>page.keyboard.press(k);
+ await press('Tab');
+ await check('skip',()=>document.activeElement.matches('.skip:focus-visible')&&document.activeElement.getBoundingClientRect().left>=0);
+ await press('Enter');
+ await page.waitForSelector('#main:focus',{timeout:2000});
+ await check('target',()=>document.activeElement.id==='main');
+ const nav=await page.evaluate(()=>document.querySelector('#menu').getBoundingClientRect().width>0);
+ if(nav){
+   await page.focus('#menu');await press('Enter');
+   await check('mobile links',()=>document.activeElement.matches('#navigation a'));
+   await press('Escape');await check('return menu',()=>document.activeElement.matches('#menu[aria-expanded=false]'));
+ }
+ await page.focus('#mode');await press('Enter');await check('theme',()=>document.activeElement.matches('#options input'));
+ await press('Escape');await check('return theme',()=>document.activeElement.id==='mode');
+ await page.focus('#quick');await press('Enter');await check('dialog',()=>document.activeElement.id==='find-action');
+ await press('ArrowDown');await check('dialog link',()=>document.activeElement.matches('#commands > a,#commands > button'));
+ await press('Escape');await check('return dialog',()=>document.activeElement.id==='quick');
+ await page.focus('#card-codetrials details summary');await press('Enter');
+ await press('Tab');await check('grid entry',()=>document.activeElement.matches('.matrix button'));
+ await press('ArrowRight');await check('grid right',()=>document.activeElement===document.querySelectorAll('.matrix button')[1]);
+ await press('End');await check('grid end',()=>document.activeElement===[...document.querySelectorAll('.matrix button')].at(-1));
+ await press('Home');await check('grid home',()=>document.activeElement===document.querySelector('.matrix button')&&document.querySelectorAll('.matrix button[tabindex="0"]').length===1);
+ await press('Tab');await check('grid exit',()=>!document.activeElement.matches('.matrix button'));
+ await check('overflow',()=>document.documentElement.scrollWidth<=innerWidth);
+ await check('header',()=>[...document.querySelectorAll('header .tools button:not([hidden]),header .resume,header .logo,header nav a')].every(n=>{const b=n.getBoundingClientRect();return b.width===0||b.left>=0&&b.right<=innerWidth&&b.top>=0&&b.bottom<=85}));
+ console.log('CARDS',width,await page.evaluate(()=>[...document.querySelectorAll('#projects .instrument')].map(x=>Math.round(x.getBoundingClientRect().width))));
+ }catch(e){console.log('ERROR',width,e.message);errors.push([width,e.message])}
+ await page.close();
+}
+await browser.close();
+assert.deepEqual(errors,[]);
