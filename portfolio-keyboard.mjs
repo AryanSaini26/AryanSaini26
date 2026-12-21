@@ -15,7 +15,7 @@ for(const width of [320,390,768,781,1024,1440]){
    // Measure and scan natural dimensions after every demo has entered view.
    for(const key of ['myfinance','stratum','codetrials']){
      await page.$eval('#card-'+key,n=>n.scrollIntoView({block:'center',behavior:'instant'}));
-     await page.waitForSelector('#card-'+key+'.visited',{timeout:6000});
+     await page.waitForSelector('#try-'+key,{visible:true,timeout:6000});
    }
    await page.evaluate(()=>window.scrollTo(0,0));
    await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));

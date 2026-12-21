@@ -31,7 +31,7 @@ try{
    // Measure and scan natural dimensions after every demo has entered view.
    for(const key of ['myfinance','stratum','codetrials']){
      await page.$eval('#card-'+key,n=>n.scrollIntoView({block:'center',behavior:'instant'}));
-     await page.waitForSelector('#card-'+key+'.visited',{timeout:6000});
+     await page.waitForSelector('#try-'+key,{visible:true,timeout:6000});
    }
    await page.evaluate(()=>window.scrollTo(0,0));
    await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
@@ -78,4 +78,5 @@ try{
    log('Visible projects',await page.evaluate(()=>[...document.querySelectorAll('#projects article')].filter(x=>x.getBoundingClientRect().height>0).length));
   }
  }
+ if(reports.some(r=>r.findings.violations.length||r.overflow||r.clipped.length||r.bad.length))throw Error('Accessibility or layout regression');
 }finally{await browser.close()}
