@@ -1,28 +1,29 @@
-name: Inspect Lighthouse findings
+name: Portfolio Lighthouse audit
 on:
   push:
     branches: [qa/portfolio-lighthouse-2026-12]
 permissions:
   contents: read
-  actions: read
 jobs:
-  explain:
+  accessibility:
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    timeout-minutes: 14
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [320, 1440]
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v4
         with:
-          github-token: ${{ github.token }}
-          run-id: 50727008434
-          pattern: lighthouse-*
-      - name: Inspect performance and deprecation sources
-        run: |
-          python - <<'PY'
-          import json,glob
-          for file in sorted(glob.glob('lighthouse-*/*json')):
-              a=json.load(open(file))['audits']
-              if 'home' not in file and 'mobile-work-myfinance' not in file:continue
-              print('PAGE',file)
-              for k in ['deprecations','long-tasks','layout-shifts','bootup-time','mainthread-work-breakdown']:
-                  print(k,json.dumps(a[k].get('details',{}).get('items',[])[:6])[:1800])
-          PY
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-save --ignore-scripts --no-audit --no-fund axe-core@4 puppeteer-core@24
+      - run: node portfolio-axe.mjs ${{ matrix.width }}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: axe-${{ matrix.width }}
+          path: axe-*.json
+          retention-days: 14
