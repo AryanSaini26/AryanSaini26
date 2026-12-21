@@ -27,6 +27,9 @@ jobs:
       matrix:
         device: [mobile, desktop]
         group: [0, 1, 2, 3, 4, 5, 6]
+        include:
+          - device: mobile
+            group: 7
     steps:
       - uses: actions/checkout@v4
         with:
@@ -80,10 +83,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - run: npm install --no-save --no-audit --no-fund @guidepup/setup @guidepup/guidepup playwright
+      - run: npm install --no-save --no-audit --no-fund @guidepup/setup@0.30.0 @guidepup/guidepup@0.41.0 @guidepup/playwright@0.22.0 @playwright/test
       - run: npx @guidepup/setup setup --ci
       - run: npx @guidepup/setup install
-      - if: runner.os == 'macOS'
-        run: npx playwright install webkit
+      - run: npx playwright install ${{ runner.os == 'macOS' && 'webkit' || 'chromium' }}
       - run: npm list --depth=0
-      - run: node portfolio-speech.mjs
+      - run: npx playwright test portfolio-reader.spec.cjs --headed --browser=${{ runner.os == 'macOS' && 'webkit' || 'chromium' }} --workers=1 --timeout=190000 --reporter=list

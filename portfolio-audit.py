@@ -2,7 +2,7 @@
 import json, pathlib, subprocess, sys
 device, group = sys.argv[1:]
 pages = ["/","/work/stratum/","/work/myfinance/","/work/codetrials/","/notes/symbol-search/","/notes/bank-sync/","/notes/patch-review/","/notes/worker-throughput/","/notes/crash-recovery/","/notes/search-tradeoffs/","/notes/passing-patches/","/resume/"]
-targets = pages[int(group)::3] if int(group)<3 else [pages[int(group)-3]]*4
+targets = pages[int(group)::3] if int(group)<3 else ['/']*5 if group=='7' else [pages[int(group)-3]]*4
 folder = pathlib.Path("reports")
 folder.mkdir(exist_ok=True)
 errors = []
@@ -25,6 +25,7 @@ for index,path in enumerate(targets):
         metrics={k:round(audits[k]['numericValue'],4) for k in ('first-contentful-paint','largest-contentful-paint','total-blocking-time','cumulative-layout-shift','speed-index')}
         print('SCORE',json.dumps([path,device,scores,metrics,data['lighthouseVersion'],data['fetchTime'],data['finalDisplayedUrl']]),flush=True)
         assert data['finalDisplayedUrl']=='https://aryansaini.dev'+path
+        print('STARTUP',json.dumps([path,device,data['fetchTime'],data['environment']['benchmarkIndex'],[(x['group'],round(x['duration'])) for x in audits['mainthread-work-breakdown']['details']['items']],audits['diagnostics']['details']['items'][0]['totalByteWeight']]))
         print('EDGE',json.dumps([path,device,sum('/cdn-cgi/challenge-platform/' in u['url'] for u in audits['network-requests']['details']['items'])]))
         for cat in data['categories'].values():
             for ref in cat['auditRefs']:
