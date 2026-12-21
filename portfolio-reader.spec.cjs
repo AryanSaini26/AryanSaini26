@@ -19,7 +19,7 @@ test('Spoken headings, links and controls',async ({page,screenReader:sr})=>{
  for(let i=0;i<3;i++){
   await sr.nextLink();console.log('LINK',i,await sr.lastSpokenPhrase())
  }
- for(let i=0;i<5;i++){
+ let activated=false;for(let i=0;i<12;i++){
   if(sr.nextButton)await sr.nextButton();
   else if(sr.nextFormField)await sr.nextFormField();
   else await sr.next();
@@ -28,8 +28,9 @@ test('Spoken headings, links and controls',async ({page,screenReader:sr})=>{
   if(/patch (3|three)/i.test(val)){
     await sr.act();console.log('ACT',await sr.lastSpokenPhrase());
     await page.locator('#verdict').getByText('Sensitive data flagged',{exact:false}).waitFor({timeout:4500});
-    break;
+    activated=true;break;
   }
  }
+ assert.ok(activated,'Screen reader must reach and activate Patch 3');
  console.log('SUMMARY',JSON.stringify(await sr.spokenPhraseLog()).slice(-2400));
 });
