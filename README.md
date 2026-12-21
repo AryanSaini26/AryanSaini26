@@ -22,7 +22,7 @@ Four workers delivered **2.45×** the bulk throughput of one across three synthe
 
 [![Changing verify_token affects two callers.](https://raw.githubusercontent.com/AryanSaini26/CodeAtlas/main/docs/assets/walkthrough.gif)](https://aryansaini.dev/work/stratum/#graph-view)
 
-I built a Python code graph and a command that ranks files from an issue title. A file touched by the eventual fix appeared in the **top five for 242 of 360 historical fixes** across 18 repositories.
+I built a Python code graph and a command that ranks files from an issue title. Using historical fix titles and pre-fix code, it ranked a changed file in the **top five for 242 of 360 fixes** across 18 repositories.
 
 Matching exact identifiers gained 21 first-place hits and lost 20. [Why I kept that option off by default](https://aryansaini.dev/notes/search-tradeoffs/)
 
@@ -40,6 +40,7 @@ Across [60,913 additional comparisons](https://github.com/AryanSaini26/CodeTrial
 
 Each link opens the upstream pull request with tests and review status.
 
+- [Stripe · pg-schema-diff #335](https://github.com/stripe/pg-schema-diff/pull/335) — Warn when a PostgreSQL type change can silently round or truncate stored values.
 - [Uber · ratelimit #149](https://github.com/uber-go/ratelimit/pull/149) — Reserve distinct time slots for concurrent callers when the clock starts at the Unix epoch.
 - [Google · gax-go #584](https://github.com/googleapis/gax-go/pull/584) — Report a truncated JSON array instead of treating a partial response as a complete stream.
 - [Datadog · datadog-go #422](https://github.com/DataDog/datadog-go/pull/422) — Use the encoded sample rate to keep aggregated metrics within their packet limit.
