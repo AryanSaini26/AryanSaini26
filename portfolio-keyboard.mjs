@@ -12,6 +12,13 @@ for(const width of [320,390,768,781,1024,1440]){
  const response=await page.goto('https://aryansaini.dev/',{waitUntil:'load'});
  await page.evaluate(()=>document.fonts.ready);
  console.log('DELIVERY',width,response.status(),response.headers()['cache-control'],response.headers()['content-encoding'],await page.evaluate(()=>performance.getEntriesByType('resource').filter(e=>e.name.includes('/cdn-cgi/challenge-platform/')).length));
+   // Measure and scan natural dimensions after every demo has entered view.
+   for(const key of ['myfinance','stratum','codetrials']){
+     await page.$eval('#card-'+key,n=>n.scrollIntoView({block:'center',behavior:'instant'}));
+     await page.waitForSelector('#card-'+key+'.visited',{timeout:6000});
+   }
+   await page.evaluate(()=>window.scrollTo(0,0));
+   await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
  console.log('DIM',JSON.stringify([width,await page.evaluate(()=>[document.documentElement.scrollHeight,...['.opening','#experience','#projects', '#card-myfinance','#card-stratum','#card-codetrials','#open-source','#writing','#about','#contact'].map(s=>Math.round(document.querySelector(s).getBoundingClientRect().height))])]));
  const press=k=>page.keyboard.press(k);
  await press('Tab');

@@ -27,6 +27,15 @@ try{
  for(const path of ["/","/work/stratum/","/work/myfinance/","/work/codetrials/","/notes/symbol-search/","/notes/bank-sync/","/notes/patch-review/","/notes/worker-throughput/","/notes/crash-recovery/","/notes/search-tradeoffs/","/notes/passing-patches/","/resume/","/404.html"]){
   await page.goto(root+path,{waitUntil:'load',timeout:50000});
   await page.addScriptTag({path:'node_modules/axe-core/axe.min.js'});
+  if(path==='/'){
+   // Measure and scan natural dimensions after every demo has entered view.
+   for(const key of ['myfinance','stratum','codetrials']){
+     await page.$eval('#card-'+key,n=>n.scrollIntoView({block:'center',behavior:'instant'}));
+     await page.waitForSelector('#card-'+key+'.visited',{timeout:6000});
+   }
+   await page.evaluate(()=>window.scrollTo(0,0));
+   await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+  }
   for(const t of ['dark','light']){
     await page.click('#mode');
     await page.click('#options input[value="'+t+'"]');
