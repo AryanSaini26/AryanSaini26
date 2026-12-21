@@ -57,10 +57,10 @@ try{
      await page.keyboard.press('Escape');
    }
    await page.click('#depth');
-   if(await page.$eval('.work .term details[open]',nodes=>nodes.length)!==4)throw Error('Experience did not expand');
+   if(await page.$$eval('.work .term details[open]',nodes=>nodes.length)!==4)throw Error('Experience did not expand');
    await audit(path,'experience expanded');
    await page.click('#scan');
-   if(await page.$eval('.work .term details[open]',nodes=>nodes.length)!==0)throw Error('Experience did not collapse');
+   if(await page.$$eval('.work .term details[open]',nodes=>nodes.length)!==0)throw Error('Experience did not collapse');
    await page.click('#patches button:nth-child(3)');
    await page.click('#roots button:last-of-type');
    await page.click('#card-codetrials details summary');

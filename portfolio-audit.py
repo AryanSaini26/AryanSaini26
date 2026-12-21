@@ -25,17 +25,19 @@ for index,path in enumerate(targets):
         metrics={k:round(audits[k]['numericValue'],4) for k in ('first-contentful-paint','largest-contentful-paint','total-blocking-time','cumulative-layout-shift','speed-index')}
         print('SCORE',json.dumps([path,device,scores,metrics,data['lighthouseVersion'],data['fetchTime'],data['finalDisplayedUrl']]),flush=True)
         assert data['finalDisplayedUrl']=='https://aryansaini.dev'+path
+        print('EDGE',json.dumps([path,device,sum('/cdn-cgi/challenge-platform/' in u['url'] for u in audits['network-requests']['details']['items'])]))
         for cat in data['categories'].values():
             for ref in cat['auditRefs']:
                 k=ref['id']
                 a=audits[k]
                 if a.get('score') is None or a['score']==1:continue
                 if cat['id']=='performance' and path!='/' and not ref['weight']:continue
-                items=a.get('details',{}).get('items',[])[:18]
+                items=(a.get('details') or {}).get('items') or []
+                items=(items if isinstance(items,list) else [items])[:18]
                 msg=[(i.get('node',{}).get('selector',i.get('url',''))[:180],str(i.get('node',{}).get('explanation',i.get('description','')))[:260]) for i in items if isinstance(i,dict)]
                 print('ISSUE',json.dumps([path,k,a.get('displayValue',''),msg])[:3500],flush=True)
         for k in ['deprecations','long-tasks','layout-shifts']:
-            details = audits[k].get('details',{}).get('items',[])
+            details = (audits[k].get('details') or {}).get('items',[])
             if k=='deprecations':
                 details = [[x['value'],x.get('source',{}).get('url','').split('?')[0]] for x in details]
             elif k=='long-tasks':
