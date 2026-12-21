@@ -20,6 +20,8 @@ for(const width of [320,390,768,781,1024,1440]){
    await page.evaluate(()=>window.scrollTo(0,0));
    await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
  console.log('DIM',JSON.stringify([width,await page.evaluate(()=>[document.documentElement.scrollHeight,...['.opening','#experience','#projects', '#card-myfinance','#card-stratum','#card-codetrials','#open-source','#writing','#about','#contact'].map(s=>Math.round(document.querySelector(s).getBoundingClientRect().height))])]));
+ await check('hero links',()=>document.querySelector('.go .strong-link')?.hash==='#projects'&&!!document.querySelector('.bar a[href="/resume.pdf"]')&&!document.querySelector('.go a[href="/resume.pdf"]'));
+ await check('case study metrics',()=>['61% higher throughput','42 of 51 issues','723 wrong outputs'].every(t=>document.querySelector('#projects').textContent.includes(t)));
  const press=k=>page.keyboard.press(k);
  await press('Tab');
  await check('skip',()=>document.activeElement.matches('.skip:focus-visible')&&document.activeElement.getBoundingClientRect().left>=0);
