@@ -30,6 +30,10 @@ jobs:
         include:
           - device: mobile
             group: 7
+          - device: mobile
+            group: 8
+          - device: mobile
+            group: 9
     steps:
       - uses: actions/checkout@v4
         with:

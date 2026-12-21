@@ -2,7 +2,7 @@
 import json, pathlib, subprocess, sys
 device, group = sys.argv[1:]
 pages = ["/","/work/stratum/","/work/myfinance/","/work/codetrials/","/notes/symbol-search/","/notes/bank-sync/","/notes/patch-review/","/notes/worker-throughput/","/notes/crash-recovery/","/notes/search-tradeoffs/","/notes/passing-patches/","/resume/"]
-targets = pages[int(group)::3] if int(group)<3 else ['/']*5 if group=='7' else [pages[int(group)-3]]*4
+targets = pages[int(group)::3] if int(group)<3 else ['/']*5 if int(group)>=7 else [pages[int(group)-3]]*4
 folder = pathlib.Path("reports")
 folder.mkdir(exist_ok=True)
 errors = []
