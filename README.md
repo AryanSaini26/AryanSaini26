@@ -18,26 +18,22 @@ When a VIN channel also appeared in the subscriber list, Redis received the same
 
 ## Projects
 
-### [MyFinance](https://github.com/AryanSaini26/MyFinance) · What happens if the commit succeeds but the reply disappears?
+### [MyFinance](https://github.com/AryanSaini26/MyFinance) · Can a worker restart without duplicating payments?
 
-**[Retry a bank import after a lost reply](https://aryansaini.dev/demo/myfinance/?scenario=after&step=lost)** · The fictional ledger already has nine entries. Retry the same two purchases and check that the count stays at nine. [Try paper trading](https://aryansaini.dev/#try-myfinance).
+The Go service [replayed 50,000 public Chicago payments twice](https://github.com/AryanSaini26/MyFinance/tree/main/verification/production) with zero row mismatches. I then stopped a worker during a sync. Its replacement recovered the payment automatically after **121.2 seconds**. An exit after commit required **zero additional writes**.
 
-The Go service replayed 50,000 public Chicago payment records twice. PostgreSQL retained 50,000 ledger events with zero row mismatches. [Inspect the run and Grafana traces](https://github.com/AryanSaini26/MyFinance/tree/main/verification/production).
+Prepared statements raised median throughput **61.5%** in a [four-worker PostgreSQL comparison](https://github.com/AryanSaini26/MyFinance/blob/main/docs/paired-sync.md) and **28.1%** in a separate local repeat. Each used five paired trials of 10,000 synthetic rows per load.
 
-Four Go workers imported [1,000,000 synthetic transactions in 93.896 seconds](https://github.com/AryanSaini26/MyFinance/actions/runs/50891654941/job/157089183135) across 2,000 connections. Every row was checked after timing. [See how 64 retries leave one follow-up](https://aryansaini.dev/demo/myfinance/#reliability).
+[Compare queue policies](https://aryansaini.dev/demo/myfinance/#experiment) · [Retry a lost response](https://aryansaini.dev/demo/myfinance/?scenario=after&step=lost) · [Crash, rollout and replication tests](https://aryansaini.dev/work/myfinance/#experiment)
 
 ### [Stratum](https://github.com/AryanSaini26/CodeAtlas) · Where should a developer start reading?
 
-**[Search Stratum’s source](https://aryansaini.dev/demo/stratum/?symbol=search%2Flocalize.py%3A28)** · Inspect `rank_files` and trace its caller across a snapshot of 172 Python functions. [Try the three-function example](https://aryansaini.dev/#try-stratum).
+Combining text, identifiers and traceback paths raised first-result hits from **238 to 271** on 500 SWE-bench Verified reports. The gains concentrated in reports containing Python paths. Without a path, first hits fell from 162 to 160. On 100 commit subjects from four other repositories, Stratum scored 58 first hits versus 57 for BM25.
 
-Combining issue text with path and symbol clues put a changed file in the first five suggestions on **410 of 500 SWE-bench Verified issues**, up from 394 using issue text alone. [Compare the per-issue ranks](https://github.com/AryanSaini26/CodeAtlas/blob/main/benchmarks/workspace/comparison.csv).
+[Try two timed searches](https://aryansaini.dev/demo/stratum/#experiment) · [Review the raw comparisons](https://github.com/AryanSaini26/CodeAtlas/blob/main/benchmarks/workspace/GENERALIZATION.md) · [Reproduce a mixed read](https://aryansaini.dev/demo/stratum/#reliability)
 
-Incremental indexing matched full rebuilds after [100 batches of 1,000 total file operations](https://github.com/AryanSaini26/CodeAtlas/actions/runs/50894337208/job/157098380181), taking **18.046 seconds** versus **45.830 seconds**. [Reproduce the mixed-read race](https://aryansaini.dev/demo/stratum/#reliability).
+### [CodeTrials](https://github.com/AryanSaini26/CodeTrials) · What did a passing test miss?
 
-### [CodeTrials](https://github.com/AryanSaini26/CodeTrials) · How much can a passing test tell us?
+[Extra checks](https://github.com/AryanSaini26/CodeTrials/blob/main/benchmarks/transfer/expanded-audit.json) caught **723 incorrect outputs across three patches** that passed standard tests. In a separate study, 494 of 498 scorable archived verdicts agreed with published labels. Four disagreed and two more logs could not be scored.
 
-**[Compare two recorded patches](https://aryansaini.dev/demo/codetrials/?issue=sympy__sympy-23950&a=20250415_openhands&b=20250612_trae)** · Both passed four regression tests. Only one passed the repair test. [Try the scripted review](https://aryansaini.dev/#try-codetrials).
-
-I reproduced all 50 published verdicts on ten selected SymPy issues using the official SWE-bench harness. [Inspect the recorded outcomes](https://github.com/AryanSaini26/CodeTrials/blob/main/benchmarks/official/comparison.json). In a separate [HumanEvalPack audit](https://github.com/AryanSaini26/CodeTrials/blob/main/benchmarks/transfer/expanded-audit.json), three patches that passed standard tests produced 723 wrong outputs on additional inputs.
-
-I bounded capture of stdout and stderr on Linux. In a [32 MiB output test](https://github.com/AryanSaini26/CodeTrials/blob/main/benchmarks/runtime/capture.py), median peak Python allocations in the parent fell from **80.04 MiB to 5.00 MiB**. [Try five baseline outcomes](https://aryansaini.dev/demo/codetrials/#reliability).
+I added cancellation during pipe reads and exit waits, then tested cleanup with quiet, noisy and child processes. [Inspect disputed verdicts](https://aryansaini.dev/demo/codetrials/#experiment) · [Compare two patches](https://aryansaini.dev/demo/codetrials/?issue=sympy__sympy-23950&a=20250415_openhands&b=20250612_trae) · [Review the cancellation and memory tests](https://github.com/AryanSaini26/CodeTrials/blob/main/ADVISORY.md)
