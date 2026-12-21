@@ -1,31 +1,28 @@
-name: Portfolio Lighthouse audit
+name: Inspect Lighthouse findings
 on:
   push:
     branches: [qa/portfolio-lighthouse-2026-12]
 permissions:
   contents: read
+  actions: read
 jobs:
-  lighthouse:
+  explain:
     runs-on: ubuntu-latest
-    timeout-minutes: 18
-    strategy:
-      fail-fast: false
-      matrix:
-        device: [mobile, desktop]
-        group: [0, 1, 2]
+    timeout-minutes: 4
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
         with:
-          persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-      - run: npm install --no-save --no-audit --no-fund --ignore-scripts lighthouse@13.9.1
-      - run: google-chrome --version
-      - run: python3 portfolio-audit.py ${{ matrix.device }} ${{ matrix.group }}
-      - if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: lighthouse-${{ matrix.device }}-${{ matrix.group }}
-          path: reports/
-          retention-days: 14
+          github-token: ${{ github.token }}
+          run-id: 50727008434
+          pattern: lighthouse-*
+      - name: Inspect performance and deprecation sources
+        run: |
+          python - <<'PY'
+          import json,glob
+          for file in sorted(glob.glob('lighthouse-*/*json')):
+              a=json.load(open(file))['audits']
+              if 'home' not in file and 'mobile-work-myfinance' not in file:continue
+              print('PAGE',file)
+              for k in ['deprecations','long-tasks','layout-shifts','bootup-time','mainthread-work-breakdown']:
+                  print(k,json.dumps(a[k].get('details',{}).get('items',[])[:6])[:1800])
+          PY
