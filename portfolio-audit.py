@@ -34,6 +34,15 @@ for path in targets:
                 items=a.get('details',{}).get('items',[])[:18]
                 msg=[(i.get('node',{}).get('selector',i.get('url',''))[:180],str(i.get('node',{}).get('explanation',i.get('description','')))[:260]) for i in items if isinstance(i,dict)]
                 print('ISSUE',json.dumps([path,k,a.get('displayValue',''),msg])[:3500],flush=True)
+        for k in ['deprecations','long-tasks','layout-shifts']:
+            details = audits[k].get('details',{}).get('items',[])
+            if k=='deprecations':
+                details = [[x['value'],x.get('source',{}).get('url','').split('?')[0]] for x in details]
+            elif k=='long-tasks':
+                details = [[x['url'].split('?')[0],round(x['duration'])] for x in details[:5]]
+            else:
+                details = [[x['node'].get('selector'),x['score']] for x in details[:5] if 'node' in x]
+            print('MORE',json.dumps([path,device,k,details]))
         if path=='/':
             print('TRANSFER',json.dumps([(x['url'][:95],x.get('transferSize'),round(x.get('networkEndTime',0))) for x in audits['network-requests']['details']['items']])[:4000])
     except Exception as exc:

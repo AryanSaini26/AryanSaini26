@@ -14,11 +14,11 @@ async function audit(path,theme){
     const findings=await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa','best-practice']},resultTypes:['violations','incomplete']});
     const overflow=document.documentElement.scrollWidth-innerWidth;
     const clipped=[...document.querySelectorAll('main a,main button,footer a,footer button,main p,main h1,main h2,main h3')].filter(n=>{const r=n.getBoundingClientRect();return r.width&&(r.left < -2||r.right > innerWidth+2)&&!n.closest('pre,table,[role="region"],.zoom')}).slice(0,5).map(n=>n.outerHTML.slice(0,90));
-    const bad=[...document.querySelectorAll('img')].filter(i=>i.complete&&i.naturalWidth===0).map(i=>i.getAttribute('src'));
+    const bad=[...document.querySelectorAll('img')].filter(i=>i.hasAttribute("src")&&i.complete&&i.naturalWidth===0).map(i=>i.getAttribute('src'));
     return {findings,overflow,clipped,bad};
  });
  const issues=findings.violations.map(v=>[v.id,v.nodes.length,v.nodes.slice(0,5).map(n=>[n.target.join(' '),n.failureSummary.slice(0,240)])]);
- const incomplete=findings.incomplete.map(v=>v.id);
+ const incomplete=findings.incomplete.map(v=>v.id);if(theme==='dark'&&(path==='/'||path.includes('/work/')))log('MANUAL',path,JSON.stringify(findings.incomplete.map(v=>[v.id,v.nodes.slice(0,5).map(n=>n.target[0])])));
  log(JSON.stringify([path,theme,overflow,clipped,bad,issues,incomplete]));
  reports.push({path,theme,width,overflow,clipped,bad,findings});
  fs.writeFileSync('axe-'+width+'.json',JSON.stringify(reports));
