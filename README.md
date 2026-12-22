@@ -21,7 +21,9 @@ When a VIN channel also appeared in the subscriber list, Redis received the same
 
 ## Projects
 
-### [MyFinance](https://github.com/AryanSaini26/MyFinance) · Can a bank import survive a database restore?
+### [MyFinance](https://github.com/AryanSaini26/MyFinance) · Why did a saved budget change?
+
+[Decision Replay](https://aryansaini.dev/demo/myfinance/#replay) traces an over-budget month to a late purchase. I used Go and PostgreSQL to group linked corrections and find the first revision that changed the verdict. A separate Python model checked [10,000 revisions across 100 synthetic histories](https://github.com/AryanSaini26/MyFinance/tree/main/verification/decision).
 
 I built a Go service that imports bank transactions into PostgreSQL. I interrupted 12 simulated imports by terminating their workers, restored the database on another runner and recovered **all 12 imports** from encrypted checkpoints. The workers made just 12 more fetches, one per unfinished page. I checked all 24 transactions and ledger events for duplicates and ownership.
 
@@ -35,7 +37,7 @@ I built a code search engine that ranks source files from a bug report. I replay
 
 Incremental indexing cut rebuild time **61–65%** in three replays of 1,000 edits. Each batch matched a full rebuild.
 
-[Compare rankings](https://aryansaini.dev/demo/stratum/#decision) · [Try two searches](https://aryansaini.dev/demo/stratum/#experiment) · [Reproduce the comparison](https://github.com/AryanSaini26/CodeAtlas/blob/main/benchmarks/workspace/EQUAL_BUDGET.md)
+[Compare rankings](https://aryansaini.dev/demo/stratum/#decision) · [Inspect first-result losses](https://aryansaini.dev/demo/stratum/?reading=5#decision) · [Try two searches](https://aryansaini.dev/demo/stratum/#experiment) · [Reproduce the comparison](https://github.com/AryanSaini26/CodeAtlas/blob/main/benchmarks/workspace/EQUAL_BUDGET.md)
 
 ### [CodeTrials](https://github.com/AryanSaini26/CodeTrials) · Which patches need closer review?
 
@@ -43,4 +45,4 @@ I built a CLI that tests AI-generated fixes in isolated Git worktrees and compar
 
 I also checked a lightweight review tool against 571 externally labeled Java patches. Of 145 alerts, 108 identified overfitting. The rules missed 261 cases, so the tool prioritizes review and never approves a patch.
 
-[Inspect false alarms and misses](https://aryansaini.dev/demo/codetrials/?reading=3#decision) · [Review the 164 tasks](https://aryansaini.dev/demo/codetrials/?reading=1#decision) · [Reproduce the Java results](https://github.com/AryanSaini26/CodeTrials/blob/main/benchmarks/review/TRIAGE.md)
+[Inspect false alarms and misses](https://aryansaini.dev/demo/codetrials/?reading=3#decision) · [Why 68 tasks had no patch](https://aryansaini.dev/demo/codetrials/?reading=4#decision) · [Review the 164 tasks](https://aryansaini.dev/demo/codetrials/?reading=1#decision) · [Reproduce the Java results](https://github.com/AryanSaini26/CodeTrials/blob/main/benchmarks/review/TRIAGE.md)
