@@ -7,42 +7,30 @@ I build backend systems and developer tools in **Go and Python**. I study comput
 - **RBC · two internships.** I built a Python service with HR and Data Science that helped 3,000+ employees verify AI answers against HR policies. Per-user caching cut p95 latency from 1.8 seconds to 630 ms on 1,000 repeat searches. I also built a device certification dashboard that cut manual triage 80% in tests.
 - **CodeRise · two internships.** I automated EC2 setup with Terraform and Docker and added API and data pipeline tests in Jenkins. Deployment failures fell from 12% to 4% across six services.
 
-## Open source
+## Merged open source
 
-**[Merged into Datadog’s Go client · #422](https://github.com/DataDog/datadog-go/pull/422)**
-
-A fixed estimate for the sample rate could reject a metric that fit or let a packet exceed its size limit. I changed the client to measure and reuse the encoded bytes and added regression tests for both boundaries.
-
-**[Proposed Go fix for Tesla Fleet Telemetry · #627](https://github.com/teslamotors/fleet-telemetry/pull/627)**
-
-When a VIN channel also appeared in the subscriber list, Redis received the same message twice. My proposed fix preserves the other subscribers and sends one message per destination. [Ten race-enabled regression runs on my fork](https://github.com/AryanSaini26/fleet-telemetry/actions/runs/50859105956) passed.
-
-[Selected proposals and tests](https://aryansaini.dev/#open-source) · [All upstream pull requests](https://github.com/search?type=pullrequests&q=is%3Apr+author%3AAryanSaini26+-user%3AAryanSaini26)
+- **Datadog** · Fixed [Go packet sizing](https://github.com/DataDog/datadog-go/pull/422), [a shutdown race in Java](https://github.com/DataDog/java-dogstatsd-client/pull/359) and [a redundant DNS lookup in Ruby](https://github.com/DataDog/dogstatsd-ruby/pull/341) across three metrics clients.
+- **Sourcegraph** · Fixed [go-diff’s handling of Git signatures](https://github.com/sourcegraph/go-diff/pull/108) so a signature separator no longer counts as a deleted line.
+- **DuckDB** · Added [timestamp bounds checks](https://github.com/duckdb/duckdb-go/pull/276) to prevent nanosecond overflow in the Go client.
 
 ## Projects
 
-### [MyFinance](https://github.com/AryanSaini26/MyFinance) · Why did a saved budget change?
+### [MyFinance](https://github.com/AryanSaini26/MyFinance) · Can a bank sync recover safely?
 
-[Decision Replay](https://aryansaini.dev/demo/myfinance/#replay) traces an over-budget month to a late purchase. I used Go and PostgreSQL to group linked corrections and find the first revision that changed the verdict. A separate Python model checked [10,000 revisions across 100 synthetic histories](https://github.com/AryanSaini26/MyFinance/tree/main/verification/decision).
+I built a Go service that commits ledger entries and sync cursors together in PostgreSQL. I [replayed 50,000 public payments twice](https://github.com/AryanSaini26/MyFinance/actions/runs/51102673671) with **zero duplicates and zero row mismatches**. In a [separate restore test](https://github.com/AryanSaini26/MyFinance/actions/runs/51102673442), workers recovered 12 interrupted imports on a fresh host.
 
-I built a Go service that imports bank transactions into PostgreSQL. I interrupted 12 simulated imports by terminating their workers, restored the database on another runner and recovered **all 12 imports** from encrypted checkpoints. The workers made just 12 more fetches, one per unfinished page. I checked all 24 transactions and ledger events for duplicates and ownership.
+My [two-process scheduling experiment](https://github.com/AryanSaini26/MyFinance/tree/main/verification/fair) eliminated 1,278 busy retries across 12 paired trials. At the highest skew, other requests waited longer. That kept the queue experimental.
 
-In two 15-run tests, a second worker cut p95 completion time for 24 healthy feeds by **62% and 68%** while one bank stalled. All 750 simulated imports reconciled.
-
-[Step through recovery](https://aryansaini.dev/demo/myfinance/?reading=6#decision) · [Cross-runner test](https://github.com/AryanSaini26/MyFinance/actions/runs/50939010566) · [First run](https://github.com/AryanSaini26/MyFinance/blob/main/verification/isolation.csv) · [Repeat](https://aryansaini.dev/assets/feed-repeat.csv)
+[Retry a bank sync](https://aryansaini.dev/demo/myfinance/?scenario=after&step=lost) · [Trace a budget correction](https://aryansaini.dev/demo/myfinance/#replay) · [Check 10,000 revisions](https://github.com/AryanSaini26/MyFinance/tree/main/verification/decision)
 
 ### [Stratum](https://github.com/AryanSaini26/CodeAtlas) · Which file should I read first?
 
-I built a code search engine that ranks source files from a bug report. I replayed **680 reports** at their original Git revisions. Combining text, identifiers and traceback paths found a file from the fix in the first ten suggestions for 602 reports, up from 578 with BM25. It gained 34 matches and lost ten.
+I combined BM25 with identifier and traceback evidence. A changed file appeared in the first ten results for **602 of 680 SWE-bench issues**, up from 578. In [56 additional issues](https://github.com/AryanSaini26/CodeAtlas/blob/main/benchmarks/workspace/SIGNALS.md), reranking with symbol definitions and imports raised first hits from 29 to 34. Plain BM25 still led on reports without paths.
 
-Incremental indexing cut rebuild time **61–65%** in three replays of 1,000 edits. Each batch matched a full rebuild.
+[Search a snapshot](https://aryansaini.dev/demo/stratum/) · [Check all 680 ranks](https://github.com/AryanSaini26/CodeAtlas/blob/main/benchmarks/workspace/equal_budget.csv) · [Try timed search](https://aryansaini.dev/demo/stratum/#experiment)
 
-[Compare rankings](https://aryansaini.dev/demo/stratum/#decision) · [Inspect first-result losses](https://aryansaini.dev/demo/stratum/?reading=5#decision) · [Try two searches](https://aryansaini.dev/demo/stratum/#experiment) · [Reproduce the comparison](https://github.com/AryanSaini26/CodeAtlas/blob/main/benchmarks/workspace/EQUAL_BUDGET.md)
+### [CodeTrials](https://github.com/AryanSaini26/CodeTrials) · What did a higher pass count hide?
 
-### [CodeTrials](https://github.com/AryanSaini26/CodeTrials) · Which patches need closer review?
+I compared patch selectors on **164 Python tasks**. Passes rose from 61 to 67, hiding eight gains and two regressions. My [advisory check](https://github.com/AryanSaini26/CodeTrials/pull/12) tests 625 combinations of task outcomes against a separate decision table. These are generated cases. Independent review outcomes are still unknown.
 
-I built a CLI that tests AI-generated fixes in isolated Git worktrees and compares patch rankings. Across 164 Python tasks, the pass count rose from 61 to 67, hiding **eight gains and two regressions**. Additional tests found 723 wrong outputs across three patches that passed the standard tests.
-
-I also checked a lightweight review tool against 571 externally labeled Java patches. Of 145 alerts, 108 identified overfitting. The rules missed 261 cases, so the tool prioritizes review and never approves a patch.
-
-[Inspect false alarms and misses](https://aryansaini.dev/demo/codetrials/?reading=3#decision) · [Why 68 tasks had no patch](https://aryansaini.dev/demo/codetrials/?reading=4#decision) · [Review the 164 tasks](https://aryansaini.dev/demo/codetrials/?reading=1#decision) · [Reproduce the Java results](https://github.com/AryanSaini26/CodeTrials/blob/main/benchmarks/review/TRIAGE.md)
+[Review both regressions](https://aryansaini.dev/demo/codetrials/#decision) · [Inspect missed defects](https://aryansaini.dev/demo/codetrials/?reading=3#decision) · [Reproduce the Java results](https://github.com/AryanSaini26/CodeTrials/blob/main/benchmarks/review/TRIAGE.md)
