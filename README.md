@@ -1,11 +1,11 @@
 # Aryan Saini
 
-I build backend systems and developer tools in **Go and Python**. My projects test what happens when a provider stalls, a search misses or a patch passes the wrong tests. I study computer science at Western University and am available for **Summer 2027** internships.
-
-- **RBC · two internships.** I built HR policy search for 3,000+ employees. Per-user caching cut p95 response time from 1.8 seconds to 630 ms on 1,000 repeat searches. A separate daily pipeline saved analysts 15 hours a week. On the device certification team, I improved API throughput 65% in a 50-client test.
-- **CodeRise · two internships.** Terraform and Docker cut setup time 30% in tests. Jenkins checks reduced deployment failures from 12% to 4% across six services. Earlier, I cut p95 API latency 25% in a 100-user Locust test.
+I build backend systems and developer tools in **Go and Python**. I study computer science at Western University and am looking for a **Summer 2027 software engineering internship**.
 
 [Portfolio](https://aryansaini.dev/) · [Résumé PDF](https://aryansaini.dev/resume.pdf) · [LinkedIn](https://www.linkedin.com/in/aryansaini26/) · [Contact](https://aryansaini.dev/#contact)
+
+- **RBC · two internships.** I built a Python service with HR and Data Science that helped 3,000+ employees verify AI answers against HR policies. Per-user caching cut p95 latency from 1.8 seconds to 630 ms on 1,000 repeat searches. I also built a device certification dashboard that cut manual triage 80% in tests.
+- **CodeRise · two internships.** I automated EC2 setup with Terraform and Docker and added API and data pipeline tests in Jenkins. Deployment failures fell from 12% to 4% across six services.
 
 ## Open source
 
@@ -21,26 +21,26 @@ When a VIN channel also appeared in the subscriber list, Redis received the same
 
 ## Projects
 
-### [MyFinance](https://github.com/AryanSaini26/MyFinance) · Can one slow bank hold up the rest?
+### [MyFinance](https://github.com/AryanSaini26/MyFinance) · Can a bank import survive a database restore?
 
-I stalled one simulated feed for 1.5 seconds. A second Go worker let the other 24 finish first in every round. Median p95 completion time fell **68%**, from 2,255 to 722 ms. [All 375 imports reconciled across 15 PostgreSQL runs](https://github.com/AryanSaini26/MyFinance/blob/main/verification/isolation.csv) on one host.
+I built a Go service that imports bank transactions into PostgreSQL. I interrupted 12 simulated imports by terminating their workers, restored the database on another runner and recovered **all 12 imports** from encrypted checkpoints. The workers made just 12 more fetches, one per unfinished page. I checked all 24 transactions and ledger events for duplicates and ownership.
 
-In separate tests I replayed 50,000 public payments twice with no duplicates and cut contention retries from 5,110 to zero with per-connection scheduling. Prepared statements raised median throughput 61.5% in CI and 28.1% in a local repeat.
+In two 15-run tests, a second worker cut p95 completion time for 24 healthy feeds by **62% and 68%** while one bank stalled. All 750 simulated imports reconciled.
 
-[Compare worker counts](https://aryansaini.dev/demo/myfinance/#decision) · [Retry a lost reply](https://aryansaini.dev/demo/myfinance/?scenario=after&step=lost) · [Check the recovery tests](https://github.com/AryanSaini26/MyFinance/blob/main/verification/RECOVERY.md)
+[Step through recovery](https://aryansaini.dev/demo/myfinance/?reading=6#decision) · [Cross-runner test](https://github.com/AryanSaini26/MyFinance/actions/runs/50939010566) · [First run](https://github.com/AryanSaini26/MyFinance/blob/main/verification/isolation.csv) · [Repeat](https://aryansaini.dev/assets/feed-repeat.csv)
 
 ### [Stratum](https://github.com/AryanSaini26/CodeAtlas) · Which file should I read first?
 
-I combined text, code identifiers and traceback paths to find a file changed by the fix on the first try in **271 of 500** SWE-bench Verified issues, up from 238. The improvement came from reports with a Python path. When the first five files miss, an optional second list adds up to five more. It recovered a match for 23 of 130 misses across 680 reports.
+I built a code search engine that ranks source files from a bug report. I replayed **680 reports** at their original Git revisions. Combining text, identifiers and traceback paths found a file from the fix in the first ten suggestions for 602 reports, up from 578 with BM25. It gained 34 matches and lost ten.
 
-Incremental indexing cut rebuild time 60.6% across 1,000 historical file operations. All 100 batches matched a full rebuild.
+Incremental indexing cut rebuild time **61–65%** in three replays of 1,000 edits. Each batch matched a full rebuild.
 
-[Explore the missed files](https://aryansaini.dev/demo/stratum/#decision) · [Try two timed searches](https://aryansaini.dev/demo/stratum/#experiment) · [Review the evidence](https://github.com/AryanSaini26/CodeAtlas/blob/main/benchmarks/workspace/GENERALIZATION.md)
+[Compare rankings](https://aryansaini.dev/demo/stratum/#decision) · [Try two searches](https://aryansaini.dev/demo/stratum/#experiment) · [Reproduce the comparison](https://github.com/AryanSaini26/CodeAtlas/blob/main/benchmarks/workspace/EQUAL_BUDGET.md)
 
-### [CodeTrials](https://github.com/AryanSaini26/CodeTrials) · Would you ship the new patch ranking?
+### [CodeTrials](https://github.com/AryanSaini26/CodeTrials) · Which patches need closer review?
 
-My comparison CLI found **eight gains and two regressions** when a model ranked patches across 164 Python tasks. The overall score rose from 61 to 67 full passes. Testing 60,913 additional inputs detected 723 incorrect outputs across three patches that passed standard tests.
+I built a CLI that tests AI-generated fixes in isolated Git worktrees and compares patch rankings. Across 164 Python tasks, the pass count rose from 61 to 67, hiding **eight gains and two regressions**. Additional tests found 723 wrong outputs across three patches that passed the standard tests.
 
-I capped each output buffer at 1 MiB, reducing median peak Python allocations in the parent process 93.8% in a 32 MiB test.
+I also checked a lightweight review tool against 571 externally labeled Java patches. Of 145 alerts, 108 identified overfitting. The rules missed 261 cases, so the tool prioritizes review and never approves a patch.
 
-[Inspect the regressions](https://aryansaini.dev/demo/codetrials/?reading=1#decision) · [Compare two recorded patches](https://aryansaini.dev/demo/codetrials/?issue=sympy__sympy-23950&a=20250415_openhands&b=20250612_trae) · [Run the comparison](https://github.com/AryanSaini26/CodeTrials/blob/main/src/codetrials/paired_review.py)
+[Inspect false alarms and misses](https://aryansaini.dev/demo/codetrials/?reading=3#decision) · [Review the 164 tasks](https://aryansaini.dev/demo/codetrials/?reading=1#decision) · [Reproduce the Java results](https://github.com/AryanSaini26/CodeTrials/blob/main/benchmarks/review/TRIAGE.md)
