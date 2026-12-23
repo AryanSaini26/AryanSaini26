@@ -15,20 +15,24 @@ At **RBC**, I built a policy search service with HR and Data Science that helped
 
 ## Projects
 
-### [MyFinance](https://github.com/AryanSaini26/MyFinance) · Can a bank sync survive a crash?
+### [MyFinance](https://github.com/AryanSaini26/MyFinance) · What happens when the same quote arrives twice?
 
-I built a Go service that commits ledger entries and sync cursors together in PostgreSQL. I replayed [50,000 public payments twice](https://github.com/AryanSaini26/MyFinance/actions/runs/51127968716) with **zero duplicates**. In a [three-runner drill](https://github.com/AryanSaini26/MyFinance/actions/runs/51127968567), I recovered 12 interrupted imports, restored again and redelivered 24 payments. The ledger stayed unchanged.
+In my [paper trading terminal](https://aryansaini.dev/terminal/), a reconnect can repeat a quote halfway through a fill. Run the drill to see why only three of ten shares fill before the next quote. I replayed **100,000 synthetic quotes and 20,000 duplicates**. The simulator recorded 3,000 unique fills and matched an independent cash and position check after every quote.
 
-[Retry a purchase](https://aryansaini.dev/demo/myfinance/?scenario=after&step=lost) · [Trace a budget correction](https://aryansaini.dev/demo/myfinance/#replay) · [Recovery tests](https://github.com/AryanSaini26/MyFinance/tree/main/verification/soak)
+I also built a Go service that commits payments and sync cursors together in PostgreSQL. Replaying [50,000 public payments twice](https://github.com/AryanSaini26/MyFinance/actions/runs/51127968716) produced **zero duplicates**.
+
+[Inspect the trading test](https://github.com/AryanSaini26/MyFinance/blob/main/hosted/scripts/test-terminal.mjs) · [Retry a purchase](https://aryansaini.dev/demo/myfinance/?scenario=after&step=lost) · [Trace a budget correction](https://aryansaini.dev/demo/myfinance/#replay)
 
 ### [Stratum](https://github.com/AryanSaini26/CodeAtlas) · Where should I start reading?
 
-I combined BM25 with identifiers and traceback paths. A file changed by the fix ranked in the top ten for **602 of 680 SWE-bench issues**, up from 578 with BM25 alone. With 8 KiB to show the code, one excerpt reached a changed line on 180 of 530 eligible issues. Splitting that space five ways dropped the count to 139.
+I combined BM25 with identifiers and traceback paths. A file changed by the fix ranked in the top ten for **602 of 680 SWE-bench issues**, up from 578 with BM25 alone. I then used Python syntax to choose what to show in 8 KiB. The excerpts included a changed line on **226 of 530 eligible issues**, up from 180. They helped on 62 issues and missed 16 that the original method caught.
 
-[Search a snapshot](https://aryansaini.dev/demo/stratum/) · [Compare the four methods](https://github.com/AryanSaini26/CodeAtlas/blob/main/benchmarks/workspace/CONTEXT.md) · [Reproduce the rankings](https://github.com/AryanSaini26/CodeAtlas/blob/main/benchmarks/workspace/equal_budget.csv)
+[Search a snapshot](https://aryansaini.dev/demo/stratum/) · [Compare excerpts](https://github.com/AryanSaini26/CodeAtlas/blob/main/benchmarks/workspace/ADAPTIVE.md) · [Reproduce the rankings](https://github.com/AryanSaini26/CodeAtlas/blob/main/benchmarks/workspace/equal_budget.csv)
 
 ### [CodeTrials](https://github.com/AryanSaini26/CodeTrials) · What did a higher pass count hide?
 
 Across 164 Python tasks, a change in patch selection gained eight passes and **lost two**. For a separate study I trained a patch ranker on four Java projects and tested on the fifth, rotating through all five. With 145 review slots it flagged **124 overfitting patches**, up from 108 with fixed rules. It still missed 245, so I use it only to prioritize review.
 
-[Inspect the regressions](https://aryansaini.dev/demo/codetrials/#decision) · [Check the Java results](https://github.com/AryanSaini26/CodeTrials/blob/main/benchmarks/review/PRIORITY.md) · [See the CI checks](https://github.com/AryanSaini26/CodeTrials/blob/main/ADVISORY.md)
+I used CodeTrials to check MyFinance against a Python decimal reference. The price function agreed on **25,000 generated inputs**. Three intentionally flawed variants all failed. One rounded $0.145 down to 14 cents.
+
+[Reproduce the price check](https://github.com/AryanSaini26/CodeTrials/blob/main/benchmarks/paired/CONTEXT.md) · [Inspect the regressions](https://aryansaini.dev/demo/codetrials/#decision) · [Check the Java results](https://github.com/AryanSaini26/CodeTrials/blob/main/benchmarks/review/PRIORITY.md)
