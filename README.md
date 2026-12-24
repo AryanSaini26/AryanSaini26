@@ -24,11 +24,11 @@ My Go service commits payments and sync cursors together in PostgreSQL. Replayin
 
 [Retry a purchase](https://aryansaini.dev/demo/myfinance/?scenario=after&step=lost) · [Trace a $32 budget gap](https://aryansaini.dev/work/myfinance/#budget) · [Compare a strategy with buy-and-hold](https://aryansaini.dev/terminal/?view=strategy)
 
-### [Stratum](https://github.com/AryanSaini26/CodeAtlas) · Where should I start reading?
+### [Stratum](https://github.com/AryanSaini26/CodeAtlas) · When should you look past the traceback?
 
-Adding identifiers and traceback paths to BM25 put a changed file in the top ten for **602 of 680 SWE-bench issues**, up from 578. With an 8 KiB limit, syntax-aware excerpts showed a changed line in 226 of 530 eligible issues, up from 180. Django accounted for 23 of the 46 additional hits.
+I built a local Python CLI that ranks files from a failure, then checks its suggestions against a past fix. Across **680 SWE-bench reports**, the first file matched a file in the patch 370 times. The top five matched 550 times. When the first lead and last local path disagreed, Stratum alone matched 19 times and the path alone matched 13.
 
-[Search a snapshot](https://aryansaini.dev/demo/stratum/) · [Check the breakdown by repository](https://github.com/AryanSaini26/CodeAtlas/blob/main/benchmarks/workspace/compare_excerpts.py) · [Reproduce the rankings](https://github.com/AryanSaini26/CodeAtlas/blob/main/benchmarks/workspace/equal_budget.csv)
+[Try three real fixes](https://aryansaini26.github.io/CodeAtlas/try/) · [Replay your own bug](https://aryansaini26.github.io/CodeAtlas/try/#local) · [Inspect all 680 outcomes](https://github.com/AryanSaini26/CodeAtlas/blob/main/benchmarks/workspace/PATHS.md)
 
 ### [CodeTrials](https://github.com/AryanSaini26/CodeTrials) · What did a higher pass count hide?
 
