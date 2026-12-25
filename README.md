@@ -2,7 +2,7 @@
 
 I build backend systems and developer tools in **Go and Python**. I study computer science at Western University. I’m open to **Summer 2027 internships and new grad software engineering roles**.
 
-[Portfolio](https://aryansaini.dev/) · [Résumé PDF](https://aryansaini.dev/resume.pdf?v=e2e4c77f1fe6) · [LinkedIn](https://www.linkedin.com/in/aryansaini26/) · [Contact](https://aryansaini.dev/#contact)
+[Portfolio](https://aryansaini.dev/) · [Résumé PDF](https://aryansaini.dev/resume.pdf?v=7459aef40fb5) · [LinkedIn](https://www.linkedin.com/in/aryansaini26/) · [Contact](https://aryansaini.dev/#contact)
 
 At **RBC**, I built a search service with HR and Data Science that helped **3,000+ employees** check AI answers against HR policies. Caching results per user cut p95 latency from 1.8 s to 630 ms across 1,000 repeat searches. At **CodeRise**, I automated cloud setup and added Jenkins tests that cut deployment failures from 12% to 4% across six services.
 
@@ -22,7 +22,7 @@ At **RBC**, I built a search service with HR and Data Science that helped **3,00
 
 I replayed [50,000 public payments twice](https://github.com/AryanSaini26/MyFinance/actions/runs/51715857553/job/159870612982) through Go and PostgreSQL with **zero duplicates**. In a separate 20-account simulation, four workers reduced p95 completion from **4.49 s to 2.07 s**. A sync took longer once it started, but accounts spent less time in the queue.
 
-[Open MyFinance](https://aryansaini.dev/myfinance/) · [Compare queue times](https://aryansaini.dev/work/myfinance/#replay-evidence) · [Inspect the five paired runs](https://github.com/AryanSaini26/MyFinance/actions/runs/51715857576/job/159870613523)
+[Open MyFinance](https://aryansaini.dev/myfinance/) · [Compare rule risk and fees](https://aryansaini.dev/myfinance/#strategies/BTC/trend/120/5) · [Compare queue times](https://aryansaini.dev/work/myfinance/#replay-evidence) · [Inspect the five paired runs](https://github.com/AryanSaini26/MyFinance/actions/runs/51715857576/job/159870613523)
 
 ### [Stratum](https://github.com/AryanSaini26/CodeAtlas) · Which file would you open first?
 
