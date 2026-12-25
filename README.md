@@ -1,8 +1,8 @@
 # Aryan Saini
 
-I build backend systems and developer tools in **Go and Python**. I study computer science at Western University and am looking for a **Summer 2027 software engineering internship or new grad positions**.
+I build backend systems and developer tools in **Go and Python**. I study computer science at Western University. I’m open to **Summer 2027 internships and new grad software engineering roles**.
 
-[Portfolio](https://aryansaini.dev/) · [Résumé PDF](https://aryansaini.dev/resume.pdf?v=efca06b5f73a) · [LinkedIn](https://www.linkedin.com/in/aryansaini26/) · [Contact](https://aryansaini.dev/#contact)
+[Portfolio](https://aryansaini.dev/) · [Résumé PDF](https://aryansaini.dev/resume.pdf?v=8469ccbc54d1) · [LinkedIn](https://www.linkedin.com/in/aryansaini26/) · [Contact](https://aryansaini.dev/#contact)
 
 At **RBC**, I built a search service with HR and Data Science that helped **3,000+ employees** check AI answers against HR policies. Caching results per user cut p95 latency from 1.8 s to 630 ms across 1,000 repeat searches. At **CodeRise**, I automated cloud setup and added Jenkins tests that cut deployment failures from 12% to 4% across six services.
 
@@ -20,18 +20,18 @@ At **RBC**, I built a search service with HR and Data Science that helped **3,00
 
 ### [MyFinance](https://github.com/AryanSaini26/MyFinance) · What happens when a bank sends the same payment twice?
 
-My Go service commits payments and sync cursors together in PostgreSQL. Replaying [50,000 public payments twice](https://github.com/AryanSaini26/MyFinance/actions/runs/51127968716) produced **zero duplicates**. In a separate paper trading test, 100,000 synthetic quotes and 20,000 repeat deliveries produced 3,000 unique fills. Cash and positions matched an independent calculation after every quote.
+My Go service writes payments and sync cursors in one PostgreSQL transaction. Replaying [50,000 public payments twice](https://github.com/AryanSaini26/MyFinance/actions/runs/51127968716) produced **zero duplicates**. A separate [recovery test](https://github.com/AryanSaini26/MyFinance/actions/runs/51708707626/job/159847365477) validated **1 million synthetic transactions** across 2,000 simulated bank connections.
 
-[Retry a purchase](https://aryansaini.dev/demo/myfinance/?scenario=after&step=lost) · [Trace a $32 budget gap](https://aryansaini.dev/work/myfinance/#budget) · [Compare a strategy with buy-and-hold](https://aryansaini.dev/terminal/?view=strategy)
+[Open MyFinance](https://aryansaini.dev/myfinance/) · [Retry a purchase](https://aryansaini.dev/demo/myfinance/?scenario=after&step=lost) · [Trace a $32 budget gap](https://aryansaini.dev/work/myfinance/#budget) · [Compare a strategy with buy-and-hold](https://aryansaini.dev/terminal/?view=strategy)
 
 ### [Stratum](https://github.com/AryanSaini26/CodeAtlas) · When should you look past the traceback?
 
-I built a local Python CLI that ranks files from a failure, then checks its suggestions against a past fix. Across **680 SWE-bench reports**, the first file matched a file in the patch 370 times. The top five matched 550 times. When the first lead and last local path disagreed, Stratum alone matched 19 times and the path alone matched 13.
+Stratum ranks files to inspect after a Python failure. In the CLI evaluation, its first suggestion matched a changed file in **370 of 680 SWE-bench reports**. I also [replayed 1,000 edits to Poetry](https://github.com/AryanSaini26/CodeAtlas/actions/runs/51709212659/job/159849076462). Incremental indexing took **13.5 seconds** versus 31.2 for full rebuilds, with no differences at 100 checkpoints.
 
 [Try three real fixes](https://aryansaini26.github.io/CodeAtlas/try/) · [Replay your own bug](https://aryansaini26.github.io/CodeAtlas/try/#local) · [Inspect all 680 outcomes](https://github.com/AryanSaini26/CodeAtlas/blob/main/benchmarks/workspace/PATHS.md)
 
 ### [CodeTrials](https://github.com/AryanSaini26/CodeTrials) · What did a higher pass count hide?
 
-A new patch selector gained eight passes and **lost two** across 164 Python tasks. In a separate experiment on 74 scorable issues, changing how I selected code excerpts raised changed-line hits from 23 to 24. Comparing each issue revealed **nine gains and eight losses**. I also tested MyFinance pricing against a Python decimal reference on 25,000 inputs and caught all three intentionally flawed variants.
+A new selector raised the pass count from 61 to 67 across 164 Python tasks. Comparing each task exposed **eight gains and two regressions**. I separated the evaluator from the experimental tools, [cutting the installable wheel by 94%](https://github.com/AryanSaini26/CodeTrials/pull/19) and testing it in a clean environment.
 
-[Inspect the regressions](https://aryansaini.dev/demo/codetrials/#decision) · [Compare the same issues](https://github.com/AryanSaini26/CodeTrials/blob/main/benchmarks/paired/CONTEXT.md) · [Check the Java patch rankings](https://github.com/AryanSaini26/CodeTrials/blob/main/benchmarks/review/PRIORITY.md)
+[Play Break the AI Patch](https://aryansaini.dev/break/) · [Inspect the regressions](https://aryansaini.dev/demo/codetrials/#decision) · [Compare the same issues](https://github.com/AryanSaini26/CodeTrials/blob/main/benchmarks/paired/CONTEXT.md) · [Check the Java patch rankings](https://github.com/AryanSaini26/CodeTrials/blob/main/benchmarks/review/PRIORITY.md)
