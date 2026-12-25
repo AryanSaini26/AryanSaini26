@@ -2,7 +2,7 @@
 
 I build backend systems and developer tools in **Go and Python**. I study computer science at Western University. I’m open to **Summer 2027 internships and new grad software engineering roles**.
 
-[Portfolio](https://aryansaini.dev/) · [Résumé PDF](https://aryansaini.dev/resume.pdf?v=8469ccbc54d1) · [LinkedIn](https://www.linkedin.com/in/aryansaini26/) · [Contact](https://aryansaini.dev/#contact)
+[Portfolio](https://aryansaini.dev/) · [Résumé PDF](https://aryansaini.dev/resume.pdf?v=e2e4c77f1fe6) · [LinkedIn](https://www.linkedin.com/in/aryansaini26/) · [Contact](https://aryansaini.dev/#contact)
 
 At **RBC**, I built a search service with HR and Data Science that helped **3,000+ employees** check AI answers against HR policies. Caching results per user cut p95 latency from 1.8 s to 630 ms across 1,000 repeat searches. At **CodeRise**, I automated cloud setup and added Jenkins tests that cut deployment failures from 12% to 4% across six services.
 
@@ -18,20 +18,20 @@ At **RBC**, I built a search service with HR and Data Science that helped **3,00
 
 ## Projects
 
-### [MyFinance](https://github.com/AryanSaini26/MyFinance) · What happens when a bank sends the same payment twice?
+### [MyFinance](https://github.com/AryanSaini26/MyFinance) · Why did slower syncs finish sooner?
 
-My Go service writes payments and sync cursors in one PostgreSQL transaction. Replaying [50,000 public payments twice](https://github.com/AryanSaini26/MyFinance/actions/runs/51127968716) produced **zero duplicates**. A separate [recovery test](https://github.com/AryanSaini26/MyFinance/actions/runs/51708707626/job/159847365477) validated **1 million synthetic transactions** across 2,000 simulated bank connections.
+I replayed [50,000 public payments twice](https://github.com/AryanSaini26/MyFinance/actions/runs/51715857553/job/159870612982) through Go and PostgreSQL with **zero duplicates**. In a separate 20-account simulation, four workers reduced p95 completion from **4.49 s to 2.07 s**. A sync took longer once it started, but accounts spent less time in the queue.
 
-[Open MyFinance](https://aryansaini.dev/myfinance/) · [Retry a purchase](https://aryansaini.dev/demo/myfinance/?scenario=after&step=lost) · [Trace a $32 budget gap](https://aryansaini.dev/work/myfinance/#budget) · [Compare a strategy with buy-and-hold](https://aryansaini.dev/terminal/?view=strategy)
+[Open MyFinance](https://aryansaini.dev/myfinance/) · [Compare queue times](https://aryansaini.dev/work/myfinance/#replay-evidence) · [Inspect the five paired runs](https://github.com/AryanSaini26/MyFinance/actions/runs/51715857576/job/159870613523)
 
-### [Stratum](https://github.com/AryanSaini26/CodeAtlas) · When should you look past the traceback?
+### [Stratum](https://github.com/AryanSaini26/CodeAtlas) · Which file would you open first?
 
-Stratum ranks files to inspect after a Python failure. In the CLI evaluation, its first suggestion matched a changed file in **370 of 680 SWE-bench reports**. I also [replayed 1,000 edits to Poetry](https://github.com/AryanSaini26/CodeAtlas/actions/runs/51709212659/job/159849076462). Incremental indexing took **13.5 seconds** versus 31.2 for full rebuilds, with no differences at 100 checkpoints.
+On 680 SWE-bench issues, the first result matched a file in the fix **390 times** with optional definition matching, versus 367 by default and 319 with weighted BM25. The new mode gained 38 hits and lost 15 against the default. It tied both alternatives on 12 extra issue titles.
 
-[Try three real fixes](https://aryansaini26.github.io/CodeAtlas/try/) · [Replay your own bug](https://aryansaini26.github.io/CodeAtlas/try/#local) · [Inspect all 680 outcomes](https://github.com/AryanSaini26/CodeAtlas/blob/main/benchmarks/workspace/PATHS.md)
+[Try three real fixes](https://aryansaini26.github.io/CodeAtlas/try/) · [Check the rankings](https://github.com/AryanSaini26/CodeAtlas/actions/runs/51716163019/job/159873196493) · [Replay 1,000 Poetry edits](https://github.com/AryanSaini26/CodeAtlas/actions/runs/51716163019/job/159871613423)
 
 ### [CodeTrials](https://github.com/AryanSaini26/CodeTrials) · What did a higher pass count hide?
 
-A new selector raised the pass count from 61 to 67 across 164 Python tasks. Comparing each task exposed **eight gains and two regressions**. I separated the evaluator from the experimental tools, [cutting the installable wheel by 94%](https://github.com/AryanSaini26/CodeTrials/pull/19) and testing it in a clean environment.
+I used a model to rank code edits across 164 Python tasks. Passes rose from 61 to 67, hiding **eight gains and two regressions**. Separately, I replayed 50 external patches from five coding agents on ten SymPy issues in Docker. The evaluator matched all 50 published verdicts, including seven failed repairs.
 
-[Play Break the AI Patch](https://aryansaini.dev/break/) · [Inspect the regressions](https://aryansaini.dev/demo/codetrials/#decision) · [Compare the same issues](https://github.com/AryanSaini26/CodeTrials/blob/main/benchmarks/paired/CONTEXT.md) · [Check the Java patch rankings](https://github.com/AryanSaini26/CodeTrials/blob/main/benchmarks/review/PRIORITY.md)
+[Play Break the AI Patch](https://aryansaini.dev/break/) · [Inspect the regressions](https://aryansaini.dev/demo/codetrials/#decision) · [Reproduce the evaluation](https://github.com/AryanSaini26/CodeTrials/blob/main/benchmarks/official/README.md)
